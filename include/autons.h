@@ -4,8 +4,6 @@
 
 void left_auton();
 void right_auton();
-void liftLift(int milliseconds);
-void moveLift(int voltage);
 
 // ------------------------------------------------------------------------
 //               standard auton functions and variables

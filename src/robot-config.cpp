@@ -242,10 +242,25 @@ void quickTestCode()
 //AND YOU ONLY HAVE 15 SECONDS YOU BUM LIKE BRO
   chassis.setHeading(0);
   toggleMotor.spin(forward, 8, volt);
-  wait(550, msec);
+  wait(720, msec);
   toggleMotor.stop();
+  chassis.turn(30, 6);
+  liftMotor.spin(forward, 8, volt);
+  wait(320, msec);
+  liftMotor.stop(hold);
+  chassis.drive(10, 6);
+  liftMotor.spin(reverse, 6, volt);
+  wait(410, msec);
+  liftMotor.stop(coast);
+  wait(300, msec);
+  liftMotor.stop(hold);
+  wait(300, msec);
+  chassis.drive(-6, 5);
+  chassis.turn(90);
 
 
+  
+  
 
 
 

@@ -8,34 +8,50 @@
 //             helper Functions
 // ----------------------------------------------------------------------------
 
-void liftLift(int milliseconds)
-{
-  liftMotor.spin(forward, 6, volt);
-  wait(milliseconds, msec);
-  liftMotor.stop();
-}
-
-void moveLift(int voltage)
-{
-  liftMotor.spin(forward, voltage, volt);
-  if (voltage == 0) 
-  {
-    liftMotor.stop(hold);
-  }
-}
 
 // ----------------------------------------------------------------------------
 //             Auton Functions
 // ----------------------------------------------------------------------------
 
 void left_auton(){
-  chassis.setHeading(-90);
-  chassis.drive(24, 5);
+  chassis.setHeading(90);
+  toggleMotor.spin(forward, 8, volt);
+  wait(730, msec);
+  toggleMotor.stop();
+  chassis.drive(-7.5, 6);
+  chassis.turn(185, 6);
+  liftMotor.spin(forward, 8, volt);
+  wait(320, msec);
+  liftMotor.stop(hold);
+  chassis.drive(2.5, 4);
+  liftMotor.spin(reverse, 6, volt);
+  wait(400, msec);
+  liftMotor.stop(coast);
+  wait(300, msec);
+  liftMotor.stop(hold);
+  grabberMotor.spin(forward, 8, volt);
+  wait(100, msec);
+  grabberMotor.stop();
+  chassis.drive(-5, 4);
 }
 
 void right_auton(){ 
-chassis.setHeading(0);
-
+  chassis.setHeading(0);
+  toggleMotor.spin(forward, 8, volt);
+  wait(720, msec);
+  toggleMotor.stop();
+  chassis.turn(30, 6);
+  liftMotor.spin(forward, 8, volt);
+  wait(320, msec);
+  liftMotor.stop(hold);
+  chassis.drive(10, 6);
+  liftMotor.spin(reverse, 6, volt);
+  wait(410, msec);
+  liftMotor.stop(coast);
+  wait(300, msec);
+  liftMotor.stop(hold);
+  wait(300, msec);
+  chassis.drive(-6, 5);
 }
 
 
