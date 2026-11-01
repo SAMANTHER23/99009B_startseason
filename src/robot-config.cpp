@@ -240,25 +240,25 @@ void quickTestCode()
 //REMEMBER YOU ONLY CAN RUN ONE AUTON AT A TIME, 
 //SO COMMENT OUT THE ONES YOU DONT WANT TO RUN
 //AND YOU ONLY HAVE 15 SECONDS YOU BUM LIKE BRO
-  chassis.setHeading(0);
+  chassis.setHeading(90);
   toggleMotor.spin(forward, 8, volt);
-  wait(720, msec);
+  wait(730, msec);
   toggleMotor.stop();
-  chassis.turn(30, 6);
+  chassis.drive(-8, 6);
+  chassis.turn(185, 6);
   liftMotor.spin(forward, 8, volt);
   wait(320, msec);
   liftMotor.stop(hold);
-  chassis.drive(10, 6);
+  chassis.drive(2.5, 4);
   liftMotor.spin(reverse, 6, volt);
-  wait(410, msec);
+  wait(450, msec);
   liftMotor.stop(coast);
-  wait(300, msec);
+  wait(200, msec);
   liftMotor.stop(hold);
-  wait(300, msec);
-  chassis.drive(-6, 5);
-  chassis.turn(90);
-
-
+  grabberMotor.spin(forward, 4, volt); 
+  chassis.drive(-5, 3);
+  wait(100, msec);
+  grabberMotor.stop();
   
   
 

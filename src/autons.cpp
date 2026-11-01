@@ -25,14 +25,13 @@ void left_auton(){
   liftMotor.stop(hold);
   chassis.drive(2.5, 4);
   liftMotor.spin(reverse, 6, volt);
-  wait(400, msec);
+  wait(450, msec);
   liftMotor.stop(coast);
-  wait(300, msec);
+  wait(200, msec);
   liftMotor.stop(hold);
-  grabberMotor.spin(forward, 8, volt);
-  wait(100, msec);
+  grabberMotor.spin(forward, 4, volt); 
+  chassis.drive(-5, 3);
   grabberMotor.stop();
-  chassis.drive(-5, 4);
 }
 
 void right_auton(){ 
