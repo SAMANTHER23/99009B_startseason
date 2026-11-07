@@ -36,6 +36,29 @@ void left_auton(){
 
 void right_auton(){ 
   chassis.setHeading(0);
+  //toggle
+  toggleMotor.spin(forward, 8, volt);
+  wait(720, msec);
+  toggleMotor.stop();
+  //go to goal
+  chassis.turn(30, 6);
+  liftMotor.spin(forward, 8, volt);
+  wait(320, msec);
+  liftMotor.stop(hold);
+  chassis.drive(10, 6);
+  //put pin in
+  liftMotor.spin(reverse, 7, volt);
+  wait(400, msec);
+  //go back and release pin
+  liftMotor.stop(coast);
+  wait(300, msec);
+  liftMotor.stop(hold);
+  grabberMotor.spin(forward, 4, volt);
+  chassis.drive(-5, 5);
+  grabberMotor.stop();
+}
+
+void skills(){
   toggleMotor.spin(forward, 8, volt);
   wait(720, msec);
   toggleMotor.stop();
@@ -44,13 +67,17 @@ void right_auton(){
   wait(320, msec);
   liftMotor.stop(hold);
   chassis.drive(10, 6);
-  liftMotor.spin(reverse, 6, volt);
-  wait(410, msec);
+  liftMotor.spin(reverse, 7, volt);
+  wait(400, msec);
   liftMotor.stop(coast);
   wait(300, msec);
+  grabberMotor.spin(forward, 4, volt);
   liftMotor.stop(hold);
   wait(300, msec);
-  chassis.drive(-6, 5);
+  chassis.drive(-4, 5);
+  grabberMotor.stop();
+  chassis.turn(90, 6);
+  chassis.drive(30, 6);
 }
 
 
@@ -64,13 +91,17 @@ void runAutonItem() {
   case 1:
     right_auton();
     break;  
+  case 2:
+    skills();
+    break;
   }
 }
 
 // The names of the autonomous routines to be displayed in the menu.
 char const * autonMenuText[] = {
   "Left",
-  "Right"
+  "Right",
+  "Skills"
 };
 
 
