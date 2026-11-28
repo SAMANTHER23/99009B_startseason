@@ -16,7 +16,7 @@
 void left_auton(){
   chassis.setHeading(90);
   toggleMotor.spin(forward, 8, volt);
-  wait(730, msec);
+  wait(760, msec);
   toggleMotor.stop();
   chassis.drive(-7.5, 6);
   chassis.turn(185, 6);
@@ -38,7 +38,7 @@ void right_auton(){
   chassis.setHeading(0);
   //toggle
   toggleMotor.spin(forward, 8, volt);
-  wait(720, msec);
+  wait(770, msec);
   toggleMotor.stop();
   //go to goal
   chassis.turn(30, 6);
@@ -54,30 +54,13 @@ void right_auton(){
   wait(300, msec);
   liftMotor.stop(hold);
   grabberMotor.spin(forward, 4, volt);
-  chassis.drive(-5, 5);
+  chassis.drive(-5, 4);
   grabberMotor.stop();
 }
 
 void skills(){
-  toggleMotor.spin(forward, 8, volt);
-  wait(720, msec);
-  toggleMotor.stop();
-  chassis.turn(30, 6);
-  liftMotor.spin(forward, 8, volt);
-  wait(320, msec);
-  liftMotor.stop(hold);
-  chassis.drive(10, 6);
-  liftMotor.spin(reverse, 7, volt);
-  wait(400, msec);
-  liftMotor.stop(coast);
-  wait(300, msec);
-  grabberMotor.spin(forward, 4, volt);
-  liftMotor.stop(hold);
-  wait(300, msec);
-  chassis.drive(-4, 5);
-  grabberMotor.stop();
-  chassis.turn(90, 6);
-  chassis.drive(30, 6);
+  chassis.setHeading(0);
+  chassis.drive(20, 6);
 }
 
 

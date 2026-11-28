@@ -236,28 +236,25 @@ void quickTestCode()
   double t1 = Brain.Timer.time(sec);
   printControllerScreen("Running test...");
   // Write code here:
-  
 //REMEMBER YOU ONLY CAN RUN ONE AUTON AT A TIME, 
 //SO COMMENT OUT THE ONES YOU DONT WANT TO RUN
-//AND YOU ONLY HAVE 15 SECONDS YOU BUM LIKE BRO
-  chassis.setHeading(0);
-
-  //this is just basic skills run.
-  //in the future, please write one for field pins+cups. still do the center for easy 8 points
-  chassis.turn(30, 6);
+  chassis.setHeading(90);
+  toggleMotor.spin(forward, 8, volt);
+  wait(760, msec);
+  toggleMotor.stop();
+  chassis.drive(-7.5, 6);
+  chassis.turn(185, 6);
   liftMotor.spin(forward, 8, volt);
   wait(320, msec);
   liftMotor.stop(hold);
-  chassis.drive(10, 6);
-  //put pin in
-  liftMotor.spin(reverse, 7, volt);
-  wait(400, msec);
-  //go back and release pin
+  chassis.drive(2.5, 4);
+  liftMotor.spin(reverse, 6, volt);
+  wait(450, msec);
   liftMotor.stop(coast);
-  wait(300, msec);
+  wait(200, msec);
   liftMotor.stop(hold);
-  grabberMotor.spin(forward, 4, volt);
-  chassis.drive(-5, 5);
+  grabberMotor.spin(forward, 4, volt); 
+  chassis.drive(-5, 3);
   grabberMotor.stop();
   
 
