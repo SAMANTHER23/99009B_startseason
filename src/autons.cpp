@@ -30,12 +30,12 @@ void getWallCup()
 void scorePreload(){
 //toggle
   toggleMotor.spin(forward, 8, volt);
-  wait(770, msec);
+  wait(790, msec);
   toggleMotor.stop();
   //go to goal
-  chassis.turn(30, 6);
+  chassis.turn(30, 6);//issue may be cause when turning-->when not correct angle it will try to recorrect itself so when the wall is there it hits/\.
   liftMotor.spin(forward, 8, volt);
-  wait(330, msec);
+  wait(330, msec);//may be cause of issue, but when the pause happened, it was longer and lift was down.
   liftMotor.stop(hold);
   chassis.drive(22, 6);
   //put pin in
@@ -49,6 +49,31 @@ void scorePreload(){
   chassis.drive(-4, 4);
   grabberMotor.stop();
   
+}
+
+void left_auton(){ 
+  chassis.setHeading(90);
+  //toggle
+  toggleMotor.spin(forward, 8, volt);
+  wait(770, msec);
+  toggleMotor.stop();
+  //drive to goal
+  chassis.drive(-18, 6);
+  chassis.turn(180, 6);
+  liftMotor.spin(forward, 8, volt);
+  wait(350, msec);
+  liftMotor.stop(hold);
+  chassis.drive(5, 4);
+  //score
+  liftMotor.spin(reverse, 6, volt);
+  wait(450, msec);
+  liftMotor.stop(coast);
+  wait(200, msec);
+  liftMotor.stop(hold);
+  grabberMotor.spin(forward, 4, volt); 
+  chassis.drive(-5, 3);
+  grabberMotor.stop();
+
 }
 
 void right_auton(){ 
@@ -77,12 +102,17 @@ void right_auton(){
   chassis.drive(18);
   //quickly drop and pull back from goal
   wait(100, msec);
-  liftMotor.spin(reverse, 10, volt);
-   wait(100, msec);
+  liftMotor.spin(reverse, 6, volt);//may need to be slower...
+   wait(200, msec);//cannot be 100 because it will be too fast.
   liftMotor.stop(coast);
-  wait(100, msec);
+  wait(100, msec);//should be good from here.
   chassis.drive(-5);
 
+}
+
+void right_again(){
+  chassis.setHeading(0);
+  scorePreload();
 }
 
 
@@ -98,13 +128,16 @@ void skills(){
 void runAutonItem() {
   switch (currentAutonSelection) {
   case 0:
-   // left_auton();
+   left_auton();
     break;  
   case 1:
     right_auton();
     break;  
   case 2:
     skills();
+    break;
+  case 3:
+    right_again();
     break;
   }
 }
@@ -113,7 +146,8 @@ void runAutonItem() {
 char const * autonMenuText[] = {
   "Left",
   "Right",
-  "Skills"
+  "Skills",
+  "right no extra"
 };
 
 

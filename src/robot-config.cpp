@@ -29,6 +29,7 @@ void resetLift() {
 }
 
 
+
 // ------------------------------------------------------------------------
 //              Button controls
 // ------------------------------------------------------------------------
@@ -47,7 +48,11 @@ void buttonDownAction() {
   showLiftPosition();
 }
 
-
+void buttonR2Action() {
+  toggleMotor.spin(forward, 8, volt);
+  wait(160, msec);
+  toggleMotor.stop();
+}
 
 
 void buttonL1Action (){
@@ -90,6 +95,7 @@ void setupButtonMapping() {
   controller1.ButtonL1.pressed(buttonL1Action);
   controller1.ButtonL2.pressed(buttonL2Action);
   controller1.ButtonR1.pressed(buttonR1Action);
+  controller1.ButtonR2.pressed(buttonR2Action);
 
   controller1.ButtonA.pressed(quickTestCode);
   controller1.ButtonB.pressed(buttonBAction);
@@ -242,24 +248,10 @@ void quickTestCode()
 
 
   chassis.setHeading(90);
-
-  chassis.drive(-19, 6);
-  chassis.turn(180, 6);
-  /*
-  liftMotor.spin(forward, 8, volt);
-  wait(330, msec);
-  liftMotor.stop(hold);
-  chassis.drive(4, 4);
-  /*
-  liftMotor.spin(reverse, 6, volt);
-  wait(450, msec);
-  liftMotor.stop(coast);
-  wait(200, msec);
-  liftMotor.stop(hold);
-  grabberMotor.spin(forward, 4, volt); 
-  chassis.drive(-5, 3);
-  grabberMotor.stop();
-  */
+  toggleMotor.spin(forward, 8, volt);
+  wait(770, msec);
+  toggleMotor.stop();
+  
 
 
 

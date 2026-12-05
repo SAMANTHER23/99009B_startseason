@@ -4,6 +4,7 @@
 void getWallCup();
 void left_auton();
 void right_auton();
+void right_again();
 
 // ------------------------------------------------------------------------
 //               standard auton functions and variables
