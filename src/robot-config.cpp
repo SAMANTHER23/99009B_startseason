@@ -209,7 +209,10 @@ void usercontrol(void) {
     case -1: // mecanum drive
       chassis.controlMecanum(controller1.Axis1.position(), controller1.Axis2.position(), controller1.Axis3.position(), controller1.Axis4.position(), leftMotor2, leftMotor3, rightMotor2, rightMotor3); 
     }
-
+    if(!endGameTimerEnabled){
+      Brain.Screen.setCursor(10, 1);
+      Brain.Screen.print("Heading : %.1f    ", chassis.getHeading());
+    }
     // This wait prevents the loop from using too much CPU time.
     wait(20, msec);
    } 
@@ -236,18 +239,18 @@ void quickTestCode()
   double t1 = Brain.Timer.time(sec);
   printControllerScreen("Running test...");
   // Write code here:
-//REMEMBER YOU ONLY CAN RUN ONE AUTON AT A TIME, 
-//SO COMMENT OUT THE ONES YOU DONT WANT TO RUN
+
+
   chassis.setHeading(90);
-  toggleMotor.spin(forward, 8, volt);
-  wait(760, msec);
-  toggleMotor.stop();
-  chassis.drive(-7.5, 6);
-  chassis.turn(185, 6);
+
+  chassis.drive(-19, 6);
+  chassis.turn(180, 6);
+  /*
   liftMotor.spin(forward, 8, volt);
-  wait(320, msec);
+  wait(330, msec);
   liftMotor.stop(hold);
-  chassis.drive(2.5, 4);
+  chassis.drive(4, 4);
+  /*
   liftMotor.spin(reverse, 6, volt);
   wait(450, msec);
   liftMotor.stop(coast);
@@ -256,6 +259,14 @@ void quickTestCode()
   grabberMotor.spin(forward, 4, volt); 
   chassis.drive(-5, 3);
   grabberMotor.stop();
+  */
+
+
+
+
+
+
+
   
 
 

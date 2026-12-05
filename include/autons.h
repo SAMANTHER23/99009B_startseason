@@ -1,7 +1,7 @@
 #pragma once
 #include "rgb-template/drivetrain.h"
 
-
+void getWallCup();
 void left_auton();
 void right_auton();
 

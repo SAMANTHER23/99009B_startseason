@@ -13,7 +13,7 @@ using namespace vex;
 #define INERTIAL_PORT PORT16
 const int INERTIAL_SCALE = 360;
 const float WHEEL_DIAMETER = 2.75;
-const float GEAR_RATIO = 1.0/3.0;
+const float GEAR_RATIO = 0.75;
 
 #define TOGGLE_PORT 3
 #define GRABBER_PORT 17

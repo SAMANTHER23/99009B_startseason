@@ -8,44 +8,36 @@
 //             helper Functions
 // ----------------------------------------------------------------------------
 
+void getWallCup()
+{
+  chassis.drive(-11);
+  liftMotor.spin(reverse, 10, volt);
+  wait(100, msec);
+  liftMotor.stop(coast);
+  chassis.turn(0);
+  chassis.drive(10);
+  grabberMotor.spin(reverse, 10, volt);
+  chassis.turn(-55);
+  chassis.drive(10, 2);
+  wait(300, msec); 
+  grabberMotor.stop();
+}
 
 // ----------------------------------------------------------------------------
 //             Auton Functions
 // ----------------------------------------------------------------------------
 
-void left_auton(){
-  chassis.setHeading(90);
-  toggleMotor.spin(forward, 8, volt);
-  wait(760, msec);
-  toggleMotor.stop();
-  chassis.drive(-7.5, 6);
-  chassis.turn(185, 6);
-  liftMotor.spin(forward, 8, volt);
-  wait(320, msec);
-  liftMotor.stop(hold);
-  chassis.drive(2.5, 4);
-  liftMotor.spin(reverse, 6, volt);
-  wait(450, msec);
-  liftMotor.stop(coast);
-  wait(200, msec);
-  liftMotor.stop(hold);
-  grabberMotor.spin(forward, 4, volt); 
-  chassis.drive(-5, 3);
-  grabberMotor.stop();
-}
-
-void right_auton(){ 
-  chassis.setHeading(0);
-  //toggle
+void scorePreload(){
+//toggle
   toggleMotor.spin(forward, 8, volt);
   wait(770, msec);
   toggleMotor.stop();
   //go to goal
   chassis.turn(30, 6);
   liftMotor.spin(forward, 8, volt);
-  wait(320, msec);
+  wait(330, msec);
   liftMotor.stop(hold);
-  chassis.drive(10, 6);
+  chassis.drive(22, 6);
   //put pin in
   liftMotor.spin(reverse, 7, volt);
   wait(400, msec);
@@ -54,9 +46,46 @@ void right_auton(){
   wait(300, msec);
   liftMotor.stop(hold);
   grabberMotor.spin(forward, 4, volt);
-  chassis.drive(-5, 4);
+  chassis.drive(-4, 4);
   grabberMotor.stop();
+  
 }
+
+void right_auton(){ 
+  chassis.setHeading(0);
+  scorePreload();
+  //start getting extra pin+cup
+  chassis.drive(-8);
+  chassis.turn(63);
+  //go to pincup 
+  chassis.drive(20);
+  liftMotor.spin(reverse, 10, volt);
+  wait(90, msec);
+  liftMotor.stop(coast);
+  //pickup pincup
+  grabberMotor.spin(reverse, 6, volt);
+  chassis.drive(10, 2);
+  //align with goal
+  wait(30, msec);
+  chassis.drive(10);
+  grabberMotor.stop();
+  chassis.turn(-90);
+  //drive towards goal
+  liftMotor.spin(forward, 10, volt);
+  wait(450, msec);
+  liftMotor.stop(hold);
+  chassis.drive(18);
+  //quickly drop and pull back from goal
+  wait(100, msec);
+  liftMotor.spin(reverse, 10, volt);
+   wait(100, msec);
+  liftMotor.stop(coast);
+  wait(100, msec);
+  chassis.drive(-5);
+
+}
+
+
 
 void skills(){
   chassis.setHeading(0);
@@ -69,7 +98,7 @@ void skills(){
 void runAutonItem() {
   switch (currentAutonSelection) {
   case 0:
-    left_auton();
+   // left_auton();
     break;  
   case 1:
     right_auton();
