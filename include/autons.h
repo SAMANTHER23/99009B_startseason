@@ -5,6 +5,8 @@ void getWallCup();
 void left_auton();
 void right_auton();
 void right_again();
+void scorePreload();
+void skills();
 
 // ------------------------------------------------------------------------
 //               standard auton functions and variables

@@ -22,7 +22,7 @@ const float GEAR_RATIO = 0.75;
 const int NUMBER_OF_MOTORS = 10;  // total number of motors on the robot used to check for motor health
 const int DRIVE_MODE = 1; // double arcade   
 const float DRIVE_FACTOR = 5/6.0;  // used for arcade drive to scale down the speed when the robot is going fast, to make it easier to control
-const float LIFT_FACTOR = 1000;  // the max lift position in degrees, used to scale down the drive speed when lift is up
+const float LIFT_FACTOR = 500;  // the max lift position in degrees, used to scale down the drive speed when lift is up
 #endif
 
 

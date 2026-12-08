@@ -10,23 +10,14 @@
 
 void getWallCup()
 {
-  chassis.drive(-11);
-  liftMotor.spin(reverse, 10, volt);
-  wait(100, msec);
-  liftMotor.stop(coast);
-  chassis.turn(0);
-  chassis.drive(10);
-  grabberMotor.spin(reverse, 10, volt);
-  chassis.turn(-55);
-  chassis.drive(10, 2);
-  wait(300, msec); 
-  grabberMotor.stop();
+
 }
 
 // ----------------------------------------------------------------------------
 //             Auton Functions
 // ----------------------------------------------------------------------------
 
+//find easier way to set up the bot
 void scorePreload(){
 //toggle
   toggleMotor.spin(forward, 8, volt);
@@ -54,8 +45,8 @@ void scorePreload(){
 void left_auton(){ 
   chassis.setHeading(90);
   //toggle
-  toggleMotor.spin(forward, 8, volt);
-  wait(770, msec);
+  toggleMotor.spin(forward, 8, volt);//rememeber to test w/ the pins and cups on field.
+  wait(790, msec);
   toggleMotor.stop();
   //drive to goal
   chassis.drive(-18, 6);
@@ -81,7 +72,8 @@ void right_auton(){
   scorePreload();
   //start getting extra pin+cup
   chassis.drive(-8);
-  chassis.turn(63);
+  chassis.turn(63);//need to think->what if the beginning position is not perfect? 
+  //since it is a certain degree it should be fine, but is setup is wrong and preload scores the pin, then it will be off. so maybe make it a little more flexible.
   //go to pincup 
   chassis.drive(20);
   liftMotor.spin(reverse, 10, volt);
