@@ -17,39 +17,15 @@ void getWallCup()
 //             Auton Functions
 // ----------------------------------------------------------------------------
 
-//find easier way to set up the bot
-void scorePreload(){
-//toggle
-  toggleMotor.spin(forward, 8, volt);
-  wait(790, msec);
-  toggleMotor.stop();
-  //go to goal
-  chassis.turn(30, 6);//issue may be cause when turning-->when not correct angle it will try to recorrect itself so when the wall is there it hits/\.
-  liftMotor.spin(forward, 8, volt);
-  wait(330, msec);//may be cause of issue, but when the pause happened, it was longer and lift was down.
-  liftMotor.stop(hold);
-  chassis.drive(22, 6);
-  //put pin in
-  liftMotor.spin(reverse, 7, volt);
-  wait(400, msec);
-  //go back and release pin
-  liftMotor.stop(coast);
-  wait(300, msec);
-  liftMotor.stop(hold);
-  grabberMotor.spin(forward, 4, volt);
-  chassis.drive(-4, 4);
-  grabberMotor.stop();
-  
-}
 
-void left_auton(){ 
+void scoreLeft(){
   chassis.setHeading(90);
   //toggle
   toggleMotor.spin(forward, 8, volt);//rememeber to test w/ the pins and cups on field.
   wait(790, msec);
   toggleMotor.stop();
   //drive to goal
-  chassis.drive(-18, 6);
+  chassis.drive(-15, 6);//m mpre or le
   chassis.turn(180, 6);
   liftMotor.spin(forward, 8, volt);
   wait(350, msec);
@@ -64,42 +40,71 @@ void left_auton(){
   grabberMotor.spin(forward, 4, volt); 
   chassis.drive(-5, 3);
   grabberMotor.stop();
+}
+
+//find easier way to set up the bot
+void scorePreload(){
+//toggle
+  toggleMotor.spin(forward, 8, volt);//rememeber to test w/ the pins and cups on field.
+  wait(790, msec);
+  toggleMotor.stop();
+  //go to goal
+  chassis.turn(30, 6);//issue caused from resistance of the wall-->drivetrain when turning. 
+  //sometmes the res is more and others less-->test for times (most 5 sec least around 3.5) 
+  liftMotor.spin(forward, 8, volt);
+  wait(330, msec);
+  liftMotor.stop(hold);
+  chassis.drive(20, 6);
+  //put pin in
+  liftMotor.spin(reverse, 7, volt);
+  wait(200, msec);
+  //go back and release pin
+  liftMotor.stop(coast);
+  wait(200, msec);
+  liftMotor.stop(hold);
+  grabberMotor.spin(forward, 4, volt);
+  chassis.drive(-4, 4);
+  grabberMotor.stop();
+  
+}
+
+void left_auton(){ 
+  scoreLeft();
 
 }
 
 void right_auton(){ 
   chassis.setHeading(0);
   scorePreload();
-  //start getting extra pin+cup
-  chassis.drive(-8);
-  chassis.turn(63);//need to think->what if the beginning position is not perfect? 
-  //since it is a certain degree it should be fine, but is setup is wrong and preload scores the pin, then it will be off. so maybe make it a little more flexible.
+  chassis.drive(-9);//check this
+  chassis.turn(63);//need to think->what if the beginning position is not perfect? it changes everytime
+  //cannot be 65 or 64-->both a wee bit off
   //go to pincup 
-  chassis.drive(20);
+  chassis.drive(20, 6);
   liftMotor.spin(reverse, 10, volt);
   wait(90, msec);
   liftMotor.stop(coast);
   //pickup pincup
   grabberMotor.spin(reverse, 6, volt);
-  chassis.drive(10, 2);
+  chassis.drive(11, 2);
   //align with goal
   wait(30, msec);
   chassis.drive(10);
-  grabberMotor.stop();
   chassis.turn(-90);
+  grabberMotor.stop();
   //drive towards goal
   liftMotor.spin(forward, 10, volt);
   wait(450, msec);
   liftMotor.stop(hold);
-  chassis.drive(18);
+  chassis.drive(17);
   //quickly drop and pull back from goal
   wait(100, msec);
-  liftMotor.spin(reverse, 6, volt);//may need to be slower...
-   wait(200, msec);//cannot be 100 because it will be too fast.
+  liftMotor.spin(reverse, 4, volt);
+  wait(200, msec);
   liftMotor.stop(coast);
-  wait(100, msec);//should be good from here.
+  grabberMotor.spin(forward, 4, volt);
   chassis.drive(-5);
-
+  grabberMotor.stop();
 }
 
 void right_again(){

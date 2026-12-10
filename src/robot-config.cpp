@@ -64,7 +64,7 @@ void buttonL1Action (){
 }
 
 void buttonL2Action (){
-  grabberMotor.spin(forward, 5, volt);
+  grabberMotor.spin(forward, 3, volt);
   waitUntil(!controller1.ButtonL2.pressing());
   grabberMotor.stop();
 }
@@ -247,10 +247,57 @@ void quickTestCode()
   // Write code here:
 
 
-  chassis.setHeading(90);
-  toggleMotor.spin(forward, 8, volt);
-  wait(770, msec);
-  toggleMotor.stop();
+  chassis.setHeading(0);
+
+    chassis.turn(30, 6);//issue caused from resistance of the wall-->drivetrain when turning. 
+  //sometmes the res is more and others less-->test for times (most 5 sec least around 3.5) 
+  liftMotor.spin(forward, 8, volt);
+  wait(330, msec);
+  liftMotor.stop(hold);
+  chassis.drive(20, 6);
+  //put pin in
+  liftMotor.spin(reverse, 7, volt);
+  wait(200, msec);
+  //go back and release pin
+  liftMotor.stop(coast);
+  wait(200, msec);
+  liftMotor.stop(hold);
+  grabberMotor.spin(forward, 4, volt);
+  chassis.drive(-4, 4);
+  grabberMotor.stop();
+
+  chassis.drive(-9);//check this
+  chassis.turn(63);//need to think->what if the beginning position is not perfect? it changes everytime
+  //cannot be 65 or 64-->both a wee bit off
+  //go to pincup 
+  chassis.drive(20, 6);
+  liftMotor.spin(reverse, 10, volt);
+  wait(90, msec);
+  liftMotor.stop(coast);
+  //pickup pincup
+  grabberMotor.spin(reverse, 6, volt);
+  chassis.drive(11, 2);
+  //align with goal
+  wait(30, msec);
+  chassis.drive(10);
+  chassis.turn(-90);
+  grabberMotor.stop();
+  //drive towards goal
+  liftMotor.spin(forward, 10, volt);
+  wait(450, msec);
+  liftMotor.stop(hold);
+  chassis.drive(17);
+  //quickly drop and pull back from goal
+  wait(100, msec);
+  liftMotor.spin(reverse, 4, volt);
+  wait(200, msec);
+  liftMotor.stop(coast);
+  grabberMotor.spin(forward, 4, volt);
+  chassis.drive(-5);
+  grabberMotor.stop();
+  
+
+
   
 
 

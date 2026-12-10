@@ -7,7 +7,7 @@ void right_auton();
 void right_again();
 void scorePreload();
 void skills();
-
+void scoreLeft();
 // ------------------------------------------------------------------------
 //               standard auton functions and variables
 // ------------------------------------------------------------------------
