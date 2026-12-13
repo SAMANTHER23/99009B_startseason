@@ -19,13 +19,12 @@ void getWallCup()
 
 
 void scoreLeft(){
-  chassis.setHeading(90);
   //toggle
   toggleMotor.spin(forward, 8, volt);//rememeber to test w/ the pins and cups on field.
   wait(790, msec);
   toggleMotor.stop();
   //drive to goal
-  chassis.drive(-15, 6);//m mpre or le
+  chassis.drive(-19, 6);//m mpre or le
   chassis.turn(180, 6);
   liftMotor.spin(forward, 8, volt);
   wait(350, msec);
@@ -38,17 +37,16 @@ void scoreLeft(){
   wait(200, msec);
   liftMotor.stop(hold);
   grabberMotor.spin(forward, 4, volt); 
-  chassis.drive(-5, 3);
+  chassis.drive(-4, 3);
   grabberMotor.stop();
 }
 
 //find easier way to set up the bot
 void scorePreload(){
-//toggle
-  toggleMotor.spin(forward, 8, volt);//rememeber to test w/ the pins and cups on field.
-  wait(790, msec);
+  //toggle
+    toggleMotor.spin(forward, 8, volt);//rememeber to test w/ the pins and cups on field.
+  wait(790, msec);//pls test if there are practice fields
   toggleMotor.stop();
-  //go to goal
   chassis.turn(30, 6);//issue caused from resistance of the wall-->drivetrain when turning. 
   //sometmes the res is more and others less-->test for times (most 5 sec least around 3.5) 
   liftMotor.spin(forward, 8, volt);
@@ -57,10 +55,10 @@ void scorePreload(){
   chassis.drive(20, 6);
   //put pin in
   liftMotor.spin(reverse, 7, volt);
-  wait(200, msec);
+  wait(100, msec);
   //go back and release pin
   liftMotor.stop(coast);
-  wait(200, msec);
+  wait(100, msec);
   liftMotor.stop(hold);
   grabberMotor.spin(forward, 4, volt);
   chassis.drive(-4, 4);
@@ -69,6 +67,7 @@ void scorePreload(){
 }
 
 void left_auton(){ 
+  chassis.setHeading(90);
   scoreLeft();
 
 }
@@ -82,7 +81,7 @@ void right_auton(){
   //go to pincup 
   chassis.drive(20, 6);
   liftMotor.spin(reverse, 10, volt);
-  wait(90, msec);
+  wait(30, msec);
   liftMotor.stop(coast);
   //pickup pincup
   grabberMotor.spin(reverse, 6, volt);

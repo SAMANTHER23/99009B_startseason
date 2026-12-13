@@ -16,7 +16,7 @@ const float WHEEL_DIAMETER = 2.75;
 const float GEAR_RATIO = 0.75;
 
 #define TOGGLE_PORT 3
-#define GRABBER_PORT 17
+#define GRABBER_PORT 9
 #define LIFT_PORT1 2
 #define LIFT_PORT2 -7
 const int NUMBER_OF_MOTORS = 10;  // total number of motors on the robot used to check for motor health
